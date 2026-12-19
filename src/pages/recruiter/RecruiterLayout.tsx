@@ -86,7 +86,6 @@ export const RecruiterLayout: React.FC<{ children: React.ReactNode }> = ({ child
       brandSubtitle="Corporate Recruiter Portal"
       headerVariant="recruiter"
       notificationsPath="/recruiter/notifications"
-      profilePath="/recruiter/company"
     >
       {children}
     </PortalShell>

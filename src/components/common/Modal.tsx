@@ -29,6 +29,8 @@ export const Modal: React.FC<ModalProps> = ({
   footer,
 }) => {
   const panelRef = useRef<HTMLDivElement>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
 
   useEffect(() => {
     if (!open) return;
@@ -36,7 +38,7 @@ export const Modal: React.FC<ModalProps> = ({
     panelRef.current?.focus();
 
     const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') onCloseRef.current();
     };
     document.addEventListener('keydown', handleKey);
     document.body.style.overflow = 'hidden';
@@ -45,7 +47,7 @@ export const Modal: React.FC<ModalProps> = ({
       document.body.style.overflow = '';
       previousFocused?.focus?.();
     };
-  }, [open, onClose]);
+  }, [open]);
 
   return (
     <AnimatePresence>

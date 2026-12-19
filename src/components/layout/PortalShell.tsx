@@ -12,7 +12,6 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   Send,
-  UserCheck,
   X,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
@@ -52,7 +51,6 @@ interface PortalShellProps {
   brandSubtitle?: string;
   headerVariant?: 'student' | 'faculty' | 'recruiter' | 'tpo' | 'admin';
   notificationsPath: string;
-  profilePath?: string;
   children: React.ReactNode;
 }
 
@@ -78,7 +76,6 @@ export const PortalShell: React.FC<PortalShellProps> = ({
   brandSubtitle = 'MITAOE Placement Portal',
   headerVariant = 'student',
   notificationsPath,
-  profilePath,
   children,
 }) => {
   const { currentUser, logout } = useAuth();
@@ -543,19 +540,6 @@ export const PortalShell: React.FC<PortalShellProps> = ({
                         </p>
                       </div>
                       <div className="p-1.5">
-                        {profilePath && (
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setProfileMenuOpen(false);
-                              navigate(profilePath);
-                            }}
-                            className="flex w-full cursor-pointer items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-[#172B4D] transition-colors hover:bg-[#F7F5F0]"
-                          >
-                            <UserCheck className="h-4 w-4 text-[#52677F]" />
-                            My Profile
-                          </button>
-                        )}
                         <button
                           type="button"
                           onClick={handleLogout}

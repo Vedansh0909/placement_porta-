@@ -73,7 +73,6 @@ export const StudentLayout: React.FC<{
       brandSubtitle="Student Placement & Career Portal"
       headerVariant="student"
       notificationsPath="/student/notifications"
-      profilePath="/student/profile"
     >
       {children}
     </PortalShell>
